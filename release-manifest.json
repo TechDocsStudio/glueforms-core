@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "package": "@glueforms/core",
+  "version": "0.1.0",
+  "publicationVerified": false,
+  "assets": {
+    "script": {
+      "file": "dist/auto.js",
+      "url": null,
+      "integrity": "sha384-Wu9DQ+dLYPFjclwITa4z4ZKN5Kiz8Bu454wlu+3Fc2M9U9jmZs/lNgcMDMJbFXw0"
+    },
+    "style": {
+      "file": "dist/styles.css",
+      "url": null,
+      "integrity": "sha384-wb+5DwkC7mn4E4dGc3KqY8IRSfHZKZgtGWIW37u4Nn3qxHiWNl8mMmfCVAG3ZBKs"
+    }
+  }
+}

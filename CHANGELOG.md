@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.1
+
+- Draw select chevrons in `form.css` so new forms need no inline SVG.
+- Preserve existing select SVGs without drawing a second icon.
+- Keep calendar-only CSS and JavaScript behavior unchanged.
+
 ## 0.2.0
 
 - Add optional `form.css` with complete form and calendar styles.

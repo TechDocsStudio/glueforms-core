@@ -10,7 +10,7 @@ Use it for contact forms, quote requests, feedback and appointment requests on s
 
 ## Quick start
 
-Copy this HTML into your page and replace `YOUR_FORM_URL` with your receiving endpoint. The links pin the stylesheet and script to version 0.2.0.
+Copy this HTML into your page and replace `YOUR_FORM_URL` with your receiving endpoint. The links pin the stylesheet and script to version 0.2.1.
 
 ```html
 <!doctype html>
@@ -20,11 +20,11 @@ Copy this HTML into your page and replace `YOUR_FORM_URL` with your receiving en
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Request a visit</title>
   <link rel="stylesheet"
-    href="https://cdn.jsdelivr.net/npm/@glueforms/core@0.2.0/dist/form.css"
-    integrity="sha384-ZUTrnXTnKDOg64k25ttk0X7n7QukbCTEs521n8vmDjimpUtyjhd4Q7X78L/tCidG"
+    href="https://cdn.jsdelivr.net/npm/@glueforms/core@0.2.1/dist/form.css"
+    integrity="sha384-pjLpmw8paczY0mgNU9HNqD1CNATlyZyWQTH6k57ZSxlkx75auoxxiMzHhDXoZXbg"
     crossorigin="anonymous">
   <script defer
-    src="https://cdn.jsdelivr.net/npm/@glueforms/core@0.2.0/dist/auto.js"
+    src="https://cdn.jsdelivr.net/npm/@glueforms/core@0.2.1/dist/auto.js"
     integrity="sha384-JeTKX1LrbUzbw2s0w55JPa8Y2N+OuxgW5ryopF/QPU0+mGeDT9oCZZ1W+F8j5uNk"
     crossorigin="anonymous"></script>
 </head>
@@ -72,6 +72,26 @@ Add this to your site's stylesheet. Put the variables on `:root` to theme all fo
 ```
 
 `form.css` includes calendar styles. Use `styles.css` instead when you only want the calendar styled. Neither stylesheet resets the page body or changes unrelated forms. Your own CSS stays on your website.
+
+## Native selects
+
+Wrap a single select in `gf-select-wrap`. The stylesheet draws its chevron, so the HTML needs no icon markup:
+
+```html
+<div class="gf-field">
+  <label for="topic">Topic</label>
+  <div class="gf-select-wrap">
+    <select id="topic" name="topic">
+      <option value="sales">Sales</option>
+      <option value="support">Support</option>
+    </select>
+  </div>
+</div>
+```
+
+The select keeps its native menu, keyboard behavior and form submission. The icon follows the wrapper's text color and does not intercept clicks. Existing wrappers with an inline SVG keep that icon without adding another. Multi-selects and list selects do not receive the chevron.
+
+If your website uses a Content Security Policy, allow `data:` in `img-src` for the stylesheet's embedded Lucide icon. The CSS adds no network request for the icon.
 
 ## Receive submissions with GlueForms
 

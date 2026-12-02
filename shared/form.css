@@ -121,7 +121,11 @@
   align-items: center;
   min-width: 0;
 }
-:where(.gf-form .gf-select-wrap > select) {
+:where(
+  .gf-form .gf-select-wrap > select:not([multiple]):not([size]),
+  .gf-form .gf-select-wrap > select:not([multiple])[size="1"],
+  .gf-form .gf-select-wrap:has(> svg) > select
+) {
   grid-column: 1;
   grid-row: 1;
   appearance: none;
@@ -135,6 +139,25 @@
   height: 18px;
   margin-right: 16px;
   pointer-events: none;
+}
+/* Lucide ChevronDown (ISC), derived from Feather (MIT). See THIRD-PARTY-NOTICES.txt. */
+:where(
+  .gf-form .gf-select-wrap:not(:has(> svg)):has(
+    > select:not([multiple]):not([size]),
+    > select:not([multiple])[size="1"]
+  )
+)::after {
+  content: "";
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: end;
+  width: 18px;
+  height: 18px;
+  margin-right: 16px;
+  pointer-events: none;
+  background-color: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m6%209%206%206%206-6%22%2F%3E%3C%2Fsvg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m6%209%206%206%206-6%22%2F%3E%3C%2Fsvg%3E") center / contain no-repeat;
 }
 :where(.gf-form .gf-required-indicator) {
   color: #6b6c77;

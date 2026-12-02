@@ -2,6 +2,7 @@ import { readFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { JSDOM } from "jsdom";
 const read = (path) => readFile(new URL(path, import.meta.url), "utf8");
 test("complete form CSS is opt-in and calendar-only bytes stay compatible", async () => {
   const [core, calendar] = await Promise.all([
@@ -17,9 +18,38 @@ test("complete form CSS is opt-in and calendar-only bytes stay compatible", asyn
     core,
     /var\(--gf-calendar-accent, var\(--gf-primary, #2541e8\)\)/,
   );
-  assert.doesNotMatch(core, /@import|@font-face|url\(/);
+  assert.doesNotMatch(core, /@import|@font-face/);
+  const urls = [...core.matchAll(/url\("([^"]+)"\)/g)].map((match) => match[1]);
+  assert.equal(urls.length, 2);
+  const icon = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>';
+  for (const url of urls) {
+    assert.ok(url.startsWith("data:image/svg+xml,"));
+    assert.equal(decodeURIComponent(url.slice("data:image/svg+xml,".length)), icon);
+  }
+  assert.doesNotMatch(core.replaceAll(`url("${urls[0]}")`, ""), /url\(/);
   assert.doesNotMatch(calendar, /--gf-font-size/);
   const pkg = JSON.parse(await read("../package.json"));
   assert.equal(pkg.exports["./form.css"], "./dist/form.css");
   assert.ok(pkg.sideEffects.includes("./dist/form.css"));
+});
+
+test("CSS decorates only single selects without an existing SVG", async () => {
+  const css = await read("../dist/form.css");
+  const dom = new JSDOM(`<style>${css}</style><form class="gf-form">
+    <div id="new" class="gf-select-wrap"><select><option>A</option></select></div>
+    <div id="one" class="gf-select-wrap"><select size="1"><option>A</option></select></div>
+    <div id="disabled" class="gf-select-wrap"><select disabled><option>A</option></select></div>
+    <div id="legacy" class="gf-select-wrap"><select><option>A</option></select><svg></svg></div>
+    <div id="multi" class="gf-select-wrap"><select multiple><option>A</option></select></div>
+    <div id="list" class="gf-select-wrap"><select size="3"><option>A</option></select></div>
+    <div id="zero" class="gf-select-wrap"><select size="0"><option>A</option></select></div>
+    <div id="empty" class="gf-select-wrap"></div>
+  </form><div id="unrelated" class="gf-select-wrap"><select><option>A</option></select></div>`);
+  const rule = [...dom.window.document.styleSheets[0].cssRules].find((item) =>
+    item.style?.getPropertyValue("mask").startsWith('url("data:image/svg+xml,')
+  );
+  assert.ok(rule, "The owned select mask rule exists");
+  const target = rule.selectorText.replace(/::after$/, "");
+  assert.deepEqual([...dom.window.document.querySelectorAll(target)].map((node) => node.id), ["new", "one", "disabled"]);
+  dom.window.close();
 });

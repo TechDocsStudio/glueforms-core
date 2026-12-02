@@ -1,13 +1,13 @@
 {
   "schema": 1,
   "package": "@glueforms/core",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "publicationVerified": false,
   "assets": {
     "form": {
       "file": "dist/form.css",
       "url": null,
-      "integrity": "sha384-ZUTrnXTnKDOg64k25ttk0X7n7QukbCTEs521n8vmDjimpUtyjhd4Q7X78L/tCidG"
+      "integrity": "sha384-pjLpmw8paczY0mgNU9HNqD1CNATlyZyWQTH6k57ZSxlkx75auoxxiMzHhDXoZXbg"
     },
     "script": {
       "file": "dist/auto.js",

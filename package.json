@@ -1,6 +1,6 @@
 {
   "name": "@glueforms/core",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Build and style HTML forms with CSS themes and accessible date controls. Connect to GlueForms or your own backend.",
   "license": "MIT",
   "type": "module",

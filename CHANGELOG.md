@@ -1,5 +1,11 @@
 # Changelog
 
-## 0.1.0 candidate
+## 0.2.0
 
-Local package candidate with civil date limits, accessible calendar selection, explicit styles and isolated consumer verification. Not published.
+- Add optional `form.css` with complete form and calendar styles.
+- Add CSS variables for typography, colors, borders and spacing.
+- Preserve the calendar-only `styles.css` entry.
+
+## 0.1.0
+
+Initial release with civil date limits, accessible calendar selection and explicit styles.

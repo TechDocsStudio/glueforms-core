@@ -1,4 +1,4 @@
-export const VERSION = "0.1.0";
+export const VERSION = "0.2.0";
 const registryKey = Symbol.for("glueforms.public.date-fields.ownership");
 export function acquire(root, kind, create) {
   const document = root?.nodeType === 9 ? root : root?.ownerDocument;

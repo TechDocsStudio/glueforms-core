@@ -1,13 +1,18 @@
 {
   "schema": 1,
   "package": "@glueforms/core",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "publicationVerified": false,
   "assets": {
+    "form": {
+      "file": "dist/form.css",
+      "url": null,
+      "integrity": "sha384-ZUTrnXTnKDOg64k25ttk0X7n7QukbCTEs521n8vmDjimpUtyjhd4Q7X78L/tCidG"
+    },
     "script": {
       "file": "dist/auto.js",
       "url": null,
-      "integrity": "sha384-Wu9DQ+dLYPFjclwITa4z4ZKN5Kiz8Bu454wlu+3Fc2M9U9jmZs/lNgcMDMJbFXw0"
+      "integrity": "sha384-JeTKX1LrbUzbw2s0w55JPa8Y2N+OuxgW5ryopF/QPU0+mGeDT9oCZZ1W+F8j5uNk"
     },
     "style": {
       "file": "dist/styles.css",

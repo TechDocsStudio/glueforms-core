@@ -1,20 +1,12 @@
 # @glueforms/core
 
-Styles and accessible date fields for HTML forms. Add an expanded calendar, allow any date or only future dates, and keep ordinary inputs for names, email, messages and time. Customize colors, fonts and spacing with CSS variables.
+Open-source library for building and styling HTML forms. Compose native inputs, labels, selects, textareas and submit buttons, then add a consistent form layout with `form.css`. Customize colors, fonts, borders and spacing with CSS variables.
 
-## Do I need GlueForms?
+Pair it with [GlueForms](https://glueforms.com/form-api), the form backend for collecting submissions by email and in an inbox.
 
-No. The styles and calendar work in the browser without a GlueForms account. To receive submissions, set your form's `action` to an endpoint that accepts HTML forms. Use your own backend or a service such as [GlueForms](https://glueforms.com).
+Use it for contact forms, quote requests, feedback and appointment requests on static websites or in your preferred framework. Add the accessible calendar and relative date limits when your form needs them. Native fields and form styles work without JavaScript.
 
-This library does not send requests, store responses or manage booking availability. The browser submits the form normally when the visitor presses Send.
-
-## Get a form URL with GlueForms
-
-1. Create a [GlueForms account](https://glueforms.com) and verify your email.
-2. Choose **Connect a form I already have** to set up a form, or select an existing one from **Forms**.
-3. Copy its submission URL and replace `YOUR_FORM_URL` in the example. Send a test, then check **Messages**.
-
-See the [connection guide](https://glueforms.com/docs/connect) for notifications and other setup options.
+[Form backend](https://glueforms.com) · [Form API](https://glueforms.com/form-api) · [Connection guide](https://glueforms.com/docs/connect) · [Form templates](https://glueforms.com/templates)
 
 ## Quick start
 
@@ -81,6 +73,26 @@ Add this to your site's stylesheet. Put the variables on `:root` to theme all fo
 
 `form.css` includes calendar styles. Use `styles.css` instead when you only want the calendar styled. Neither stylesheet resets the page body or changes unrelated forms. Your own CSS stays on your website.
 
+## Receive submissions with GlueForms
+
+[GlueForms](https://glueforms.com) is a form backend for HTML forms, React apps and static websites. It receives submissions, sends email notifications and keeps messages in an inbox, so you can collect responses without building your own backend.
+
+Use the [form API](https://glueforms.com/form-api) for contact forms, quote requests, feedback and other website forms. Keep your website and design, and send named fields to your form's submission URL with a normal POST request.
+
+1. Create a [GlueForms account](https://glueforms.com) and verify your email.
+2. Choose **Connect a form I already have** to set up a form, or select an existing one from **Forms**.
+3. Copy its submission URL into `YOUR_FORM_URL` in the example. Send a test, then check **Messages**.
+
+The [connection guide](https://glueforms.com/docs/connect) covers setup, email notifications and testing. The open-source library handles presentation in the browser. The hosted GlueForms service handles receiving and storing submissions. You can also use the library with your own form endpoint.
+
+### Templates, integrations and AI tools
+
+- Start with [HTML form templates](https://glueforms.com/templates) or [React form templates](https://glueforms.com/templates/react).
+- Create [hosted forms](https://glueforms.com/hosted-forms) to collect responses through a shareable link without a website.
+- Connect [integrations](https://glueforms.com/docs/integrations) such as Google Sheets, Slack, Notion and webhooks with Pro.
+- Use the scoped [private API](https://glueforms.com/docs/private-api) or authorize an AI assistant through [MCP](https://glueforms.com/docs/mcp) with Pro to work with forms and messages.
+- Browse the [AI-readable documentation index](https://glueforms.com/llms.txt) for product guides and integration references.
+
 ## Use with a bundler
 
 Import `init` from `@glueforms/core` and import your chosen stylesheet separately. Call `init(formElement)` to enhance one form. The returned controller has `refresh()` for new fields or programmatic values and `dispose()` for cleanup. Importing the module alone has no browser effects.
@@ -93,4 +105,4 @@ Use Node.js 24 and npm. Run `npm ci`, `npm test` and `npm pack`. Tests build the
 
 ## License
 
-MIT. See [LICENSE](LICENSE) and [third-party notices](THIRD-PARTY-NOTICES.txt) for Lucide and Feather icon attribution.
+The library is MIT licensed. This license applies to the package, not the hosted GlueForms service. See [LICENSE](LICENSE) and [third-party notices](THIRD-PARTY-NOTICES.txt) for Lucide and Feather icon attribution.

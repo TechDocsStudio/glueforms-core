@@ -1,7 +1,7 @@
 {
   "name": "@glueforms/core",
   "version": "0.2.0",
-  "description": "Accessible date fields for ordinary forms",
+  "description": "Build and style HTML forms with CSS themes and accessible date controls. Connect to GlueForms or your own backend.",
   "license": "MIT",
   "type": "module",
   "files": [
@@ -46,5 +46,16 @@
   "devDependencies": {
     "vite": "8.3.8",
     "jsdom": "31.0.1"
-  }
+  },
+  "keywords": [
+    "html-forms",
+    "javascript",
+    "form-styling",
+    "css",
+    "css-variables",
+    "date-picker",
+    "calendar",
+    "accessibility",
+    "glueforms"
+  ]
 }

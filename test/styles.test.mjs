@@ -82,3 +82,28 @@ test("choice groups and list layouts keep native semantics and authored override
   assert.deepEqual(new FormData(document.getElementById("grouped")).getAll("topics"), ["product", "support"]);
   dom.window.close();
 });
+
+
+test("informational content wraps without styling unrelated elements", async () => {
+  const css = await read("../dist/form.css");
+  const dom = new JSDOM(`<style>${css}
+    #custom { overflow-wrap: break-word; }
+  </style><form style="font: 18px serif; color: rgb(30, 40, 50)">
+    <p id="paragraph" data-gf-content="label">${"x".repeat(200)}</p>
+    <h3 id="heading" data-gf-content="label">${"x".repeat(200)}</h3>
+    <p id="custom" data-gf-content="label">Own style</p>
+    <p id="plain">Unmarked</p><input name="email" value="test@example.com">
+  </form><p id="outside">Outside</p>`);
+  const { document, getComputedStyle, FormData } = dom.window;
+  for (const id of ["paragraph", "heading"]) {
+    const style = getComputedStyle(document.getElementById(id));
+    assert.equal(style.minWidth, "0px");
+    assert.equal(style.overflowWrap, "anywhere");
+    assert.equal(style.color, "rgb(30, 40, 50)");
+  }
+  assert.equal(getComputedStyle(document.getElementById("custom")).overflowWrap, "break-word");
+  assert.notEqual(getComputedStyle(document.getElementById("plain")).overflowWrap, "anywhere");
+  assert.notEqual(getComputedStyle(document.getElementById("outside")).overflowWrap, "anywhere");
+  assert.deepEqual([...new FormData(document.querySelector("form")).keys()], ["email"]);
+  dom.window.close();
+});

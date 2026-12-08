@@ -1,23 +1,38 @@
 {
   "schema": 1,
   "package": "@glueforms/core",
-  "version": "0.2.2",
+  "version": "0.4.0",
   "publicationVerified": false,
   "assets": {
+    "captcha": {
+      "file": "dist/altcha.js",
+      "url": null,
+      "integrity": "sha384-OjKnr/EM8oRWkLv7lfB+mNo8cONBYk6v7enXBeuY2hEBbjykYgRZmf7+S8Jrgv11"
+    },
     "form": {
       "file": "dist/form.css",
       "url": null,
-      "integrity": "sha384-TGJvWGKb5HR9c/pOOyrxibmzWBQEwaE0C5VMCPbEFNsaHh4DdgshxZT03RiwFmV5"
+      "integrity": "sha384-3CIHgev0jbKszn2I8isea2HYxAzW8mprBNbfhNktjrB40XKbhyKK5Whb2CUauRLd"
     },
     "script": {
       "file": "dist/auto.js",
       "url": null,
-      "integrity": "sha384-JeTKX1LrbUzbw2s0w55JPa8Y2N+OuxgW5ryopF/QPU0+mGeDT9oCZZ1W+F8j5uNk"
+      "integrity": "sha384-1vulP5oKLWoA16GG4YcG96uKKefYzaDpL9hokTAljshXjKiI4s8dUlT9+DbYCFeS"
     },
     "style": {
       "file": "dist/styles.css",
       "url": null,
       "integrity": "sha384-wb+5DwkC7mn4E4dGc3KqY8IRSfHZKZgtGWIW37u4Nn3qxHiWNl8mMmfCVAG3ZBKs"
+    },
+    "bookingScript": {
+      "file": "dist/booking-auto.js",
+      "url": null,
+      "integrity": "sha384-uoX5B95o7x+1/A1IpdfVMuFoZYuQHk1s02Y+z4RMZdXSB2JZUrDp6Y8OQyGAcn3w"
+    },
+    "bookingStyle": {
+      "file": "dist/booking.css",
+      "url": null,
+      "integrity": "sha384-o74XlILbJsKX2jjrw3ya5qRc8ixOJUN6nYksOQqoVOGSIXbozMGUPpqwkFK883wG"
     }
   }
 }

@@ -1,6 +1,6 @@
 {
   "name": "@glueforms/core",
-  "version": "0.2.2",
+  "version": "0.4.0",
   "description": "Build and style HTML forms with CSS themes and accessible date controls. Connect to GlueForms or your own backend.",
   "license": "MIT",
   "type": "module",
@@ -20,12 +20,16 @@
     "./styles.css": "./dist/styles.css",
     "./package.json": "./package.json",
     "./auto.js": "./dist/auto.js",
-    "./form.css": "./dist/form.css"
+    "./form.css": "./dist/form.css",
+    "./booking.css": "./dist/booking.css",
+    "./booking-auto": "./dist/booking-auto.js"
   },
   "sideEffects": [
     "./dist/styles.css",
     "./dist/auto.js",
-    "./dist/form.css"
+    "./dist/form.css",
+    "./dist/booking.css",
+    "./dist/booking-auto.js"
   ],
   "publishConfig": {
     "access": "public"
@@ -56,6 +60,8 @@
     "date-picker",
     "calendar",
     "accessibility",
-    "glueforms"
+    "glueforms",
+    "appointment-request",
+    "booking"
   ]
 }

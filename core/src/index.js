@@ -1,3 +1,6 @@
+import { initBooking } from "../../shared/booking-dom.js";
+export { parseRules } from "../../shared/booking-rules.js";
+import { mountCaptcha } from "../../shared/captcha.js";
 import { nativeSelectable } from "../../shared/native.js";
 import { acquire } from "../../shared/ownership.js";
 import {
@@ -28,6 +31,8 @@ export function init(root) {
       AbortController,
       MutationObserver,
     } = window;
+    let bookingController = null;
+    const captchaStates = new Map();
     const states = new Map(),
       forms = new Map(),
       pending = new Set();
@@ -551,7 +556,7 @@ export function init(root) {
         );
       }
     }
-    function refreshAll() {
+    function refreshAll(retryCaptcha = false) {
       if (disposed || refreshing) return;
       refreshing = true;
       try {
@@ -582,6 +587,24 @@ export function init(root) {
           refresh(state);
           render(state);
         }
+        const widgets = new Set(queryAll(root, "altcha-widget"));
+        if (
+          root.nodeType === 1 &&
+          Element.prototype.matches.call(root, "altcha-widget")
+        )
+          widgets.add(root);
+        for (const [widget, controller] of captchaStates)
+          if (!widgets.has(widget)) {
+            controller.dispose();
+            captchaStates.delete(widget);
+          }
+        for (const widget of widgets) {
+          if (!captchaStates.has(widget))
+            captchaStates.set(widget, mountCaptcha(widget));
+          else captchaStates.get(widget).refresh(retryCaptcha === true);
+        }
+        if (!bookingController) bookingController = initBooking(root, "core");
+        else bookingController.refresh();
         syncForms();
       } finally {
         refreshing = false;
@@ -627,11 +650,14 @@ export function init(root) {
       }
     }, 30000);
     const controller = {
-      refresh: refreshAll,
+      refresh: () => refreshAll(true),
       dispose() {
         if (disposed) return;
         disposed = true;
         observer.disconnect();
+        for (const controller of captchaStates.values()) controller.dispose();
+        captchaStates.clear();
+        bookingController?.dispose();
         window.clearInterval(timer);
         for (const token of pending) window.clearTimeout(token);
         pending.clear();

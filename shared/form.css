@@ -115,6 +115,18 @@
   min-width: 0;
   overflow-wrap: anywhere;
 }
+/* Keep grouped choices together while their legend remains the field label. */
+:where(.gf-form .gf-choice-group) {
+  display: grid;
+  gap: 8px;
+}
+:where(.gf-form .gf-choice-group > legend) {
+  margin-bottom: 8px;
+  padding: 0;
+}
+:where(.gf-form .gf-choice-group .gf-choice-field > label) {
+  font-weight: 400;
+}
 :where(.gf-form .gf-select-wrap) {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -168,6 +180,9 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(64px, 1fr));
   gap: 10px;
+}
+:where(.gf-form .gf-react-choices--list) {
+  grid-template-columns: 1fr;
 }
 :where(.gf-form .gf-react-choice) {
   display: flex;

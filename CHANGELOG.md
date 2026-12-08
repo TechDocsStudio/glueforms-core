@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.2
+
+- Include grouped checkbox and radio styles in `form.css`.
+- Include the single-column choice layout used by React exports.
+- Preserve CSS variable overrides and calendar-only assets.
+
 ## 0.2.1
 
 - Draw select chevrons in `form.css` so new forms need no inline SVG.

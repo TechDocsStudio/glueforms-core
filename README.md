@@ -10,7 +10,7 @@ Use it for contact forms, quote requests, feedback and appointment requests on s
 
 ## Quick start
 
-Copy this HTML into your page and replace `YOUR_FORM_URL` with your receiving endpoint. The links pin the stylesheet and script to version 0.2.1.
+Copy this HTML into your page and replace `YOUR_FORM_URL` with your receiving endpoint. The links pin the stylesheet and script to version 0.2.2.
 
 ```html
 <!doctype html>
@@ -20,11 +20,11 @@ Copy this HTML into your page and replace `YOUR_FORM_URL` with your receiving en
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Request a visit</title>
   <link rel="stylesheet"
-    href="https://cdn.jsdelivr.net/npm/@glueforms/core@0.2.1/dist/form.css"
-    integrity="sha384-pjLpmw8paczY0mgNU9HNqD1CNATlyZyWQTH6k57ZSxlkx75auoxxiMzHhDXoZXbg"
+    href="https://cdn.jsdelivr.net/npm/@glueforms/core@0.2.2/dist/form.css"
+    integrity="sha384-TGJvWGKb5HR9c/pOOyrxibmzWBQEwaE0C5VMCPbEFNsaHh4DdgshxZT03RiwFmV5"
     crossorigin="anonymous">
   <script defer
-    src="https://cdn.jsdelivr.net/npm/@glueforms/core@0.2.1/dist/auto.js"
+    src="https://cdn.jsdelivr.net/npm/@glueforms/core@0.2.2/dist/auto.js"
     integrity="sha384-JeTKX1LrbUzbw2s0w55JPa8Y2N+OuxgW5ryopF/QPU0+mGeDT9oCZZ1W+F8j5uNk"
     crossorigin="anonymous"></script>
 </head>
@@ -72,6 +72,26 @@ Add this to your site's stylesheet. Put the variables on `:root` to theme all fo
 ```
 
 `form.css` includes calendar styles. Use `styles.css` instead when you only want the calendar styled. Neither stylesheet resets the page body or changes unrelated forms. Your own CSS stays on your website.
+
+## Checkbox and radio groups
+
+Use a fieldset and legend for related choices. `form.css` includes their layout, spacing and label weights:
+
+```html
+<fieldset class="gf-field gf-choice-group">
+  <legend>Topics</legend>
+  <div class="gf-choice-field">
+    <input id="product" name="topics" type="checkbox" value="product" checked>
+    <label for="product">Product updates</label>
+  </div>
+  <div class="gf-choice-field">
+    <input id="support" name="topics" type="checkbox" value="support">
+    <label for="support">Support</label>
+  </div>
+</fieldset>
+```
+
+Place the fieldset inside your `.gf-form`. Use `type="radio"` and the same field name for a single choice. Your own CSS can override the group styles. A `gf-react-choices--list` modifier on `gf-react-choices` gives exported choice cards a single-column layout.
 
 ## Native selects
 

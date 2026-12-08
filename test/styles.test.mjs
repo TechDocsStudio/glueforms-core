@@ -53,3 +53,32 @@ test("CSS decorates only single selects without an existing SVG", async () => {
   assert.deepEqual([...dom.window.document.querySelectorAll(target)].map((node) => node.id), ["new", "one", "disabled"]);
   dom.window.close();
 });
+
+test("choice groups and list layouts keep native semantics and authored overrides", async () => {
+  const css = await read("../dist/form.css");
+  const dom = new JSDOM(`<style>${css}
+    #custom .gf-choice-group .gf-choice-field > label { font-weight: 700; }
+  </style>
+  <form class="gf-form" id="grouped">
+    <fieldset class="gf-field gf-choice-group"><legend>Topics</legend>
+      <div class="gf-choice-field"><input id="product" type="checkbox" name="topics" value="product" checked><label for="product">Product</label></div>
+      <div class="gf-choice-field"><input id="support" type="checkbox" name="topics" value="support" checked><label for="support">Support</label></div>
+    </fieldset>
+    <div class="gf-react-choices gf-react-choices--list"><span>First</span><span>Second</span></div>
+  </form>
+  <form class="gf-form" id="plain"><label>Plain label</label><div class="gf-react-choices"><span>First</span><span>Second</span></div></form>
+  <form class="gf-form" id="custom"><fieldset class="gf-choice-group"><div class="gf-choice-field"><label>Custom label</label></div></fieldset></form>
+  <fieldset class="gf-choice-group" id="unrelated"><legend>Outside</legend><div class="gf-choice-field"><label>Unrelated</label></div></fieldset>`);
+  const { document, getComputedStyle, FormData } = dom.window;
+  const group = document.querySelector("#grouped .gf-choice-group");
+  assert.equal(getComputedStyle(group).gap, "8px");
+  assert.equal(getComputedStyle(group.querySelector("legend")).marginBottom, "8px");
+  assert.equal(getComputedStyle(group.querySelector("label")).fontWeight, "400");
+  assert.equal(getComputedStyle(document.querySelector("#plain label")).fontWeight, "500");
+  assert.equal(getComputedStyle(document.querySelector("#custom label")).fontWeight, "700");
+  assert.equal(getComputedStyle(document.querySelector("#grouped .gf-react-choices--list")).gridTemplateColumns, "1fr");
+  assert.notEqual(getComputedStyle(document.querySelector("#plain .gf-react-choices")).gridTemplateColumns, "1fr");
+  assert.notEqual(getComputedStyle(document.querySelector("#unrelated legend")).marginBottom, "8px");
+  assert.deepEqual(new FormData(document.getElementById("grouped")).getAll("topics"), ["product", "support"]);
+  dom.window.close();
+});
